@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 2,
+  "id": "agent-sounds",
+  "name": "Agent Sounds",
+  "version": "0.1.0",
+  "description": "Plays a sound of your choice when an agent picks up a prompt, needs you, finishes, fails, stops or launches, and when a workspace is created or removed. Windows only.",
+  "license": "MIT",
+  "repository": "https://github.com/jookebawx/orca-agent-sounds",
+  "homepage": "https://github.com/jookebawx/orca-agent-sounds",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [{ "kind": "agent:read" }, { "kind": "workspace:read" }, { "kind": "settings:own" }],
+  "contributes": {
+    "panels": [
+      { "id": "agent-sounds", "title": "Agent Sounds", "icon": "bell", "entry": "src/panel.tsx", "ui": "components" }
+    ],
+    "settings": [
+      { "key": "prompt", "type": "string", "title": "Prompt sent", "description": "Path to a sound file (mp3, wav, m4a). Empty = silent.", "default": "C:\\Windows\\Media\\Windows Navigation Start.wav" },
+      { "key": "ask", "type": "string", "title": "Agent needs you", "description": "Path to a sound file (mp3, wav, m4a). Empty = silent.", "default": "C:\\Windows\\Media\\Windows Exclamation.wav" },
+      { "key": "done", "type": "string", "title": "Task finished", "description": "Path to a sound file (mp3, wav, m4a). Empty = silent.", "default": "C:\\Windows\\Media\\tada.wav" },
+      { "key": "failure", "type": "string", "title": "Agent failed", "description": "Path to a sound file (mp3, wav, m4a). Empty = silent.", "default": "C:\\Windows\\Media\\Windows Critical Stop.wav" },
+      { "key": "stopped", "type": "string", "title": "Agent cancelled or interrupted", "description": "Path to a sound file (mp3, wav, m4a). Empty = silent.", "default": "" },
+      { "key": "launch", "type": "string", "title": "Agent launched", "description": "Path to a sound file (mp3, wav, m4a). Empty = silent.", "default": "" },
+      { "key": "workspaceCreated", "type": "string", "title": "Workspace created", "description": "Path to a sound file (mp3, wav, m4a). Empty = silent.", "default": "" },
+      { "key": "workspaceRemoved", "type": "string", "title": "Workspace removed", "description": "Path to a sound file (mp3, wav, m4a). Empty = silent.", "default": "" }
+    ],
+    "events": [{ "on": "agent.status.changed" }, { "on": "workspace.created" }, { "on": "workspace.removed" }],
+    "hooks": [{ "event": "agent.launch.before", "onError": "pass" }]
+  }
+}
